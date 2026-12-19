@@ -7,10 +7,10 @@
 <meta name="claude:search" content="Quiz interativo em português que investiga como uma pessoa decide: 12 rodadas curtas de gestos, uma conversa sobre uma decisão real e uma devolutiva chamada Minha Assinatura Operante, com mapa de 12 centros, relatório de 24 folhas para imprimir, ensaio de decisão e cartão de bolso. Visual de livro de investigação em marfim, preto e ameixa. Também lembra um questionário de autoconhecimento ou diagnóstico comportamental sem pontuação.">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#f4eee2,#181411);--paper:light-dark(#fbf8f1,#211c18);--soft:light-dark(#ece3d2,#2a231e);
---ink:light-dark(#16110d,#f0e8dc);--mute:light-dark(#5a4f45,#b8ac9d);--line:light-dark(#d6c9b3,#3e352d);
---plum:light-dark(#4a1e42,#dcaed2);--plum2:light-dark(#6b2f60,#c58fba);--onplum:light-dark(#fffaf3,#1b1512);
---bronze:light-dark(#8f6a37,#c9a06a);--warn:light-dark(#7a2e1c,#f0a990);
+--bg:light-dark(#f5f8fb,#0d1620);--paper:light-dark(#ffffff,#132131);--soft:light-dark(#e9f0f8,#1a2b3e);
+--ink:light-dark(#0d1b2a,#e8eef5);--mute:light-dark(#4a5a6b,#a9b8c8);--line:light-dark(#d2dce7,#2b3d51);
+--plum:light-dark(#1f4e8c,#8fb6ec);--plum2:light-dark(#3a6fb5,#6f9fdc);--onplum:light-dark(#ffffff,#0d1b2a);
+--bronze:light-dark(#a8842c,#d9b45e);--warn:light-dark(#b3261e,#f2a59f);--red:light-dark(#b3261e,#f2a59f);--green:light-dark(#2f7d5b,#7fcaa6);
 --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","URW Palladio L",Georgia,"Times New Roman",serif;
 --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -157,7 +157,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 @media(max-width:600px){body{font-size:17px}main{padding:16px 14px 80px}}
 @page{size:A4;margin:16mm 15mm 18mm;@bottom-right{content:"Página " counter(page);font:10pt Georgia,serif;color:#555}@bottom-left{content:"Minha Assinatura Operante · Polly Cherem • RADAH";font:9pt Georgia,serif;color:#777}}
 @media print{
- :root{color-scheme:light;--bg:#fff;--paper:#fff;--soft:#f2ece1;--ink:#111;--mute:#444;--line:#bbb;--plum:#4a1e42;--onplum:#fff;--bronze:#7c5a2c}
+ :root{color-scheme:light;--bg:#fff;--paper:#fff;--soft:#e9f0f8;--ink:#0d1b2a;--mute:#4a5a6b;--line:#c5d1de;--plum:#1f4e8c;--plum2:#3a6fb5;--onplum:#fff;--bronze:#a8842c;--red:#b3261e;--green:#2f7d5b}
  body{font-size:11pt;line-height:1.5}
  .top,.demo-bar,.no-print,.navrow,.btn,.link,.iconbtn,.toast{display:none!important}
  main{max-width:none;padding:0}
@@ -174,6 +174,22 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
  body.print-sintese .only-full{display:none!important}
  body.print-cartao main>*:not(.pocket-wrap){display:none!important}
 }
+.rel-sigla{font-family:var(--serif);font-size:clamp(56px,14vw,96px);letter-spacing:.12em;color:var(--plum);line-height:1;margin:8px 0}
+.rel-sigla span{border-bottom:4px solid var(--bronze)}
+.letras{display:grid;gap:8px;margin:12px 0}
+.letra{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--plum);border-radius:10px;padding:10px 12px}
+.letra .L{font-family:var(--serif);font-size:38px;color:var(--plum);line-height:1}
+.bars{display:grid;gap:6px;margin:10px 0}
+.bar{display:grid;grid-template-columns:minmax(110px,32%) 1fr 44px;gap:8px;align-items:center;font-size:15px}
+.bar .tr{height:14px;background:var(--soft);border-radius:7px;overflow:hidden}.bar .tr i{display:block;height:100%;background:var(--plum)}
+.bar.top .tr i{background:var(--bronze)}
+.nivel{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:600;border:1px solid}
+.nivel.n3{color:var(--red);border-color:var(--red)}.nivel.n2{color:var(--plum);border-color:var(--plum)}.nivel.n1{color:var(--bronze);border-color:var(--bronze)}.nivel.n0{color:var(--green);border-color:var(--green)}
+.rel .folha{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--plum);border-radius:12px;padding:18px 18px 10px;margin:18px 0}
+.rel .folha h3{color:var(--plum)}.rel .pg{font-size:13px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.passo{display:grid;grid-template-columns:34px 1fr;gap:10px;margin:8px 0}.passo b.n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--plum);color:var(--onplum);font-size:14px}
+.forca{border-left:4px solid var(--green);padding-left:10px}.alerta{border-left:4px solid var(--red);padding-left:10px}
+@media print{.rel .folha{border:0;border-top:3px solid #1f4e8c;border-radius:0;padding:8px 0 0;margin:0}.bar .tr i{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -491,7 +507,7 @@ V.triagem=()=>{const i=Math.min(S.pos,35);const it=ALL[i];const r=RODADAS[it.r-1
 function triAns(v){const it=ALL[Math.min(S.pos,35)];const antes=S.triagem[it.id];S.triagem[it.id]=v;S.orient=true;S.lastTri=it.id;
  if(antes&&antes!==v&&S.cenas.some(c=>c.foco===it.id))toast('Resposta alterada. A leitura dessa pista foi recalculada.');
  if(S.retTri){S.retTri=false;S.view=S.nav.pop()||'select';mudou();render();return}
- S.pos++;mudou();if(S.pos>=36){S.pos=35;const p=pausaTexto(12);S.pausaFinal=p;go('select')}else render()}
+ S.pos++;mudou();if(S.pos>=36){S.pos=35;const p=pausaTexto(12);S.pausaFinal=p;go('resultado')}else render()}
 
 /* ---- segundo movimento ---- */
 V.select=()=>{const rep=ALL.filter(x=>REP(S.triagem[x.id])),uma=ALL.filter(x=>S.triagem[x.id]==='uma');
@@ -712,12 +728,12 @@ function ctx(){const f=focoAtual();const m=f&&F[f];const r=f&&ler(f);const cs=f?
 function completo(X){return X.epsDist.length>=2&&!!X.cons&&(!!X.contraria||S.contest.length>0||X.sims.some(s=>['L','V','S'].includes(s.resp))||(X.fr&&['corrige','rever'].includes(X.fr.resp)))&&S.cenas.some(c=>c.efAgora.length||c.efDepois.length)&&!!(S.ensaio&&S.ensaio.ok)}
 function pendencias(X){const p=[];if(X.epsDist.length<2)p.push(['Contar uma segunda ocasião diferente','repete']);if(!X.cons)p.push(['Comparar o seu critério com o conselho que você daria','go:conselho']);if(!(X.contraria||S.contest.length||X.sims.length||X.fr))p.push(['Examinar uma objeção: “E se eu tirar só esse detalhe?” ou a frase por dentro','go:cf']);if(!S.cenas.some(c=>c.efAgora.length||c.efDepois.length))p.push(['Registrar o que aconteceu na hora e depois','go:cena']);if(!(S.ensaio&&S.ensaio.ok))p.push(['Escolher uma decisão futura e ensaiar','go:ensaio']);return p}
 const CAPS=[['O que você viu',[1,2,3]],['A cena por dentro',[4,5,6]],['A frase, o conselho e a pergunta',[7,8,9]],['Outra ocasião',[10,11,12]],['Na hora e depois',[13,14,15]],['Corpo, Casa e Capital',[16,17,18]],['Com os outros e com você',[19,20,21]],['Daqui para frente',[22,23,24]]];
-V.hub=()=>{if(!S.cenas.length)return `<h2>Minha Assinatura Operante</h2><p>Ainda não há uma cena investigada. A assinatura nasce de uma decisão real que você escolhe olhar de perto.</p><div class="row"><button class="btn" data-act="go" data-v="${Object.keys(S.triagem).length>=36?'select':'triagem'}" type="button">${Object.keys(S.triagem).length>=36?'Escolher uma cena':'Ir para a triagem'}</button><button class="btn ghost" data-act="go" data-v="mapa" type="button">Explorar meu mapa</button></div>`;
+V.hub=()=>{if(!S.cenas.length&&Object.keys(S.triagem).length>=36)return V.resultado();if(!S.cenas.length)return `<h2>Minha Assinatura Operante</h2><p>Ainda não há uma cena investigada. A assinatura nasce de uma decisão real que você escolhe olhar de perto.</p><div class="row"><button class="btn" data-act="go" data-v="${Object.keys(S.triagem).length>=36?'select':'triagem'}" type="button">${Object.keys(S.triagem).length>=36?'Escolher uma cena':'Ir para a triagem'}</button><button class="btn ghost" data-act="go" data-v="mapa" type="button">Explorar meu mapa</button></div>`;
  const X=ctx();const full=completo(X);const fol=folhas(X,full);const okN=fol.filter(f=>f.ok).length;
  const o=X.s1?leituraDe(X.s1):null;let topo='';
  if(o&&o.nome){const outras=X.comp.filter(c=>c!==X.s1).map(c=>q(ep(c.ep)?.apelido||'outra cena'));topo=`<p class="lead">${esc(o.lead)}</p><div class="mode-tag">${X.r.status==='recorrenciaRelatada'?'Nas situações que você contou, a hipótese mais bem sustentada':'A hipótese mais bem sustentada entre as que examinamos'}: <b>${esc(X.m.nome)}</b> · centro ${esc(nomeC(X.m.c).n)}</div>${outras.length?`<p>Em ${q(ep(X.s1.ep)?.apelido||'')} e em ${outras.join(' e ')}, o mesmo tipo de fato encerrou a espera.</p>`:''}${X.contraria?`<p><b>Contraste:</b> em ${q(ep(X.contraria.ep)?.apelido||'outra cena')}, ${esc(leituraDe(X.contraria).lead.toLowerCase().replace(/\.$/,''))}. A diferença entre as duas cenas vale mais do que o nome.</p>`:''}<p><b>Uma ação:</b> ${esc((S.ensaio&&S.ensaio.fala)||X.m.fala)}</p>`}
  else if(o)topo=`<p class="lead">${esc(o.lead)}</p><p>${o.pista}</p>`;
- return `<p class="step-h">${isDemo()?'Demonstração fictícia · ':''}Minha Assinatura Operante${S.nome?' · '+esc(S.nome):''}</p><div class="reading">${topo}${X.s1?explica(X.s1):''}</div>
+ const PP=perfil();return `<p class="step-h">${isDemo()?'Demonstração fictícia · ':''}Minha Assinatura Operante${S.nome?' · '+esc(S.nome):''}</p>${PP.completa&&PP.sig.length?`<div class="card" style="margin-bottom:14px"><span class="small mute">Sua sigla operante</span><div class="rel-sigla" style="font-size:56px"><span>${esc(PP.sigla)}</span></div><p class="small">${PP.sig.map(m=>esc(F[m.id].nome)).join(' · ')}</p><button class="btn" data-act="go" data-v="relatorio" type="button">Ver relatório completo</button></div>`:''}<div class="reading">${topo}${X.s1?explica(X.s1):''}</div>
  <div class="tools" style="margin:18px 0"><button class="btn ghost" data-act="go" data-v="respostas" type="button">Ver minhas respostas</button><button class="btn ghost" data-act="go" data-v="mapa" type="button">Explorar meu mapa</button><button class="btn" data-act="go" data-v="ensaio" type="button">Ensaiar uma decisão</button></div>
  ${!full?`<div class="card"><h3>Aprofundar meu relatório</h3><p class="small">Hoje há ${okN} ${okN===1?'folha sustentada':'folhas sustentadas'} pelas suas respostas. O relatório completo precisa de:</p><div class="stack">${pendencias(X).map(p=>`<button class="choice" data-act="${p[1].startsWith('go:')?'go':'repete'}" data-v="${p[1].replace('go:','')}" type="button">${esc(p[0])}</button>`).join('')}</div><p class="tiny mute">Não preenchemos páginas sem dados. Um percurso curto rende uma síntese proporcional.</p></div>`:'<p class="card small">Percurso completo: as 24 folhas estão sustentadas pelas suas respostas.</p>'}
  <h2 style="margin-top:28px">Oito capítulos</h2><div class="chapters">${CAPS.map((cp,i)=>`<details class="chap" ${i===0?'open':''}><summary><span class="n">Capítulo ${i+1}</span><h3>${esc(cp[0])}</h3><span class="tiny mute" style="margin-left:auto">${cp[1].filter(n=>fol[n-1].ok).length}/3</span></summary><div class="inner">${cp[1].map(n=>folhaHTML(fol[n-1],true)).join('')}</div></details>`).join('')}</div>
@@ -811,6 +827,80 @@ V.dados=()=>`<h2>Meus dados</h2>${isDemo()?'<p class="warnbox">Você está na de
  <p class="tiny mute" style="margin-top:22px">Nada é enviado para servidores. Sem cadastro, sem e-mail, sem rastreadores. Suas respostas nunca vão para o endereço da página.</p>
  <div class="navrow"><button class="iconbtn" data-act="back" type="button">← Voltar</button></div>`;
 
+/* ================= RELATÓRIO COMPLETO (perfil das 36 respostas + cenas) ================= */
+const PESO={sempre:3,repetiu:2,uma:1};
+const NIVEL=['Silencioso','Ocasional','Ativo','Muito ativo'];
+const semAc=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function perfil(st=S){
+ const modos=ALL.map((x,i)=>{const base=PESO[st.triagem[x.id]]||0;let adj=0,conf=0,derr=0;
+  st.cenas.filter(c=>c.foco===x.id&&c.fatoConfirmado===true).forEach(c=>{const rej=st.rejeitadas.some(r=>r.foco===c.foco&&r.ep===c.ep);const g=grupoDe(ler(x.id,st),c.ep);
+   if(rej||g==='legitima'||g==='diverge'){derr++}else if(g==='compativel'){conf++}});
+  if(conf)adj+=1;if(derr&&!conf)adj-=1;
+  const sc=Math.max(0,Math.min(4,base+adj));return {id:x.id,i,base,sc,conf,derr,t:st.triagem[x.id]||'pulei'}});
+ const ord=[...modos].sort((a,b)=>b.sc-a.sc||b.conf-a.conf||a.i-b.i);
+ let sig=ord.filter(m=>m.sc>=2).slice(0,4);if(sig.length<2)sig=ord.filter(m=>m.sc>=1).slice(0,Math.max(sig.length,3));
+ const centros=CENTROS.map((c,i)=>{const ms=modos.filter(m=>m.id.startsWith(c.k));return {c,i,ms,sc:ms.reduce((a,m)=>a+Math.min(3,m.sc),0)}}).sort((a,b)=>b.sc-a.sc||a.i-b.i);
+ const fortes=modos.filter(m=>m.t==='naoFiz');
+ return {modos,ord,sig,sigla:sig.map(m=>semAc(F[m.id].nome)[0].toUpperCase()).join(''),centros,fortes,completa:Object.keys(st.triagem).length>=36}}
+const nivelM=m=>NIVEL[Math.min(3,m.sc)];
+const nv=m=>`<span class="nivel n${Math.min(3,m.sc)}">${nivelM(m)}</span>`;
+const dl1=s=>String(s).split('. ')[0].replace(/\.$/,'')+'.';
+function sitsCampo(id,campo,st=S){return SITS.filter(s=>s.modo===id&&campoDe(s.esfera)===campo&&(!s.papel||(st.papeis||[]).includes(s.papel)))}
+function blocoModo(m,curto){const f=F[m.id],c=nomeC(f.c);return `<h4 style="margin-top:14px">${esc(f.nome)} ${nv(m)}</h4><p class="small mute">Centro ${esc(c.n)} · nas suas respostas: ${esc(TRI[m.t][0].toLowerCase())}${m.conf?' · confirmado numa cena real':''}${m.derr&&!m.conf?' · uma cena real não confirmou':''}</p>
+ <p><b>O que acontece:</b> ${esc(curto?dl1(f.def):f.def.split('. ').filter(x=>!/^Em [A-ZÁÉÍÓÚ]|^No [A-Z]|^Na [A-Z]/.test(x)).join('. ').replace(/\.?$/,'.'))}</p>
+ <p><b>A frase que toca por dentro:</b> ${q(f.razao)}</p><p><b>O sinal de fora, que dá para ver:</b> ${q(f.marca)}</p>
+ ${curto?'':`<p><b>A crença que sustenta o gesto:</b> ${q(f.premissa)} <b>Teste nos fatos:</b> ${esc(f.checkQ)}</p><p><b>O que esse gesto tenta proteger:</b> ${esc(f.preserva)}. Não é defeito. É uma qualidade cobrando caro demais.</p><p><b>Quando NÃO é isso:</b> ${q(f.alt)} Se era assim, você tinha um bom motivo.</p>`}
+ <p><b>Leve esta pergunta:</b> ${esc(f.pergunta)}</p><p><b>Experimente dizer:</b> ${q(f.fala)}</p>`}
+function paginasRel(st=S){const P=perfil(st);if(!P.completa)return null;const pg=[];const A=(t,b,cls='')=>pg.push({t,b,cls});
+ const S0=S;S=st;try{
+ const top=P.ord[0],ftop=F[top.id];const cnt={};ALL.forEach(x=>{const t=st.triagem[x.id]||'pulei';cnt[t]=(cnt[t]||0)+1});
+ const nada=!P.sig.length;
+ /* 1 */A('Relatório completo',`<p class="pg">Polly Cherem • RADAH</p><h2>Minha Assinatura Operante</h2>${st.nome?`<p>${esc(st.nome)}</p>`:''}${nada?'<p class="lead">Nenhum gesto apareceu com frequência nas suas respostas.</p>':`<p class="small mute">Sua sigla operante</p><div class="rel-sigla"><span>${esc(P.sigla)}</span></div><p class="lead">${P.sig.map(m=>esc(F[m.id].nome)).join(' · ')}</p>`}<p>Este relatório explica, passo a passo, o que as suas respostas mostram sobre o jeito como você decide: o que te trava, o que te empurra, o que isso protege e quanto custa. ${isDemo()?'<b>Exemplo fictício.</b>':''}</p><p class="small mute">Leitura feita a partir das suas 36 respostas${st.cenas.length?` e de ${st.cenas.length} ${st.cenas.length>1?'cenas reais investigadas':'cena real investigada'}`:''}. Não é diagnóstico, laudo nem rótulo.</p>`);
+ /* 2 */A('Como este relatório foi feito',`<div class="passo"><b class="n">1</b><div>Você respondeu a 36 gestos concretos, em 12 rodadas, pensando nos últimos 90 dias: ${cnt.sempre||0} vezes “sempre”, ${cnt.repetiu||0} “às vezes”, ${cnt.uma||0} “de vez em quando”, ${cnt.naoFiz||0} “nunca”, ${cnt.naoVivi||0} “não vivi” e ${cnt.pulei||0} “não lembro”.</div></div>
+ <div class="passo"><b class="n">2</b><div>Cada gesto pertence a um modo operante, e cada três modos formam um centro: uma pergunta de fundo que a sua decisão tenta responder (em que posso me apoiar, onde sou aceita, quanto valho...).</div></div>
+ <div class="passo"><b class="n">3</b><div>Um modo fica <b>muito ativo</b> quando você disse “sempre”, <b>ativo</b> com “às vezes”, <b>ocasional</b> com “de vez em quando” e <b>silencioso</b> quando não apareceu.</div></div>
+ <div class="passo"><b class="n">4</b><div>Quando você investiga uma cena real, ela confirma ou derruba a leitura. Uma cena com boa razão (uma regra, um risco, uma decisão dividida) tira o peso daquele modo. Se você rejeitar uma leitura, ela perde força aqui.</div></div>
+ <div class="passo"><b class="n">5</b><div>A sigla junta as iniciais dos modos mais ativos, do mais forte para o menos forte. Ela resume onde olhar primeiro.</div></div>
+ <p class="small mute">O que este relatório não é: não mede personalidade, não prevê o futuro e não diz que você é assim em tudo. Ele descreve as situações que você mesma reconheceu. Quem decide se a leitura serve é você.</p>`.replace('aceita','aceito').replace('você mesma reconheceu','você reconheceu'));
+ if(!nada){
+ /* 3 */A(`Sua sigla: ${P.sigla}`,`<div class="rel-sigla"><span>${esc(P.sigla)}</span></div><div class="letras">${P.sig.map(m=>{const f=F[m.id];return `<div class="letra"><span class="L">${esc(semAc(f.nome)[0].toUpperCase())}</span><div><b>${esc(f.nome)}</b> ${nv(m)}<br><span class="small mute">Centro ${esc(nomeC(f.c).n)}: ${esc(nomeC(f.c).q)}</span><br><span class="small">${esc(dl1(f.def))}</span></div></div>`}).join('')}</div>
+ <p><b>Lida de uma vez:</b> as suas decisões costumam travar em ${P.sig.map(m=>`<b>${esc(nomeC(F[m.id].c).n.toLowerCase())}</b>`).filter((x,i,a)=>a.indexOf(x)===i).join(', ').replace(/, ([^,]*)$/,' e $1')}. Em português claro: antes de agir, você procura ${P.sig.map(m=>esc(lc(semPonto(nomeC(F[m.id].c).q)).replace(/^em que /,'em que ').replace(/\?$/,''))).filter((x,i,a)=>a.indexOf(x)===i).map(x=>'“'+x+'”').join(', ')}. Enquanto essa resposta não chega, a decisão espera ou corre na direção errada.</p>
+ <p>A primeira letra é a que mais pesa. Comece por ela.${new Set(P.sig.map(m=>m.sc)).size<P.sig.length?' <span class="small mute">Empate: letras com o mesmo nível pesam igual. Nesse caso, a ordem segue a ordem das rodadas. Uma cena real desempata.</span>':''}</p>`);
+ /* 4 */A(`Seu modo operante mais ativo: ${ftop.nome}`,`<p class="lead">${esc(ftop.voce)}</p><p class="small mute">Se essa frase descreve um fato que aconteceu com você, a leitura acertou. Se não, ela erra, e você pode dizer isso.</p>${blocoModo(top,false)}`);
+ /* 5 */if(P.sig.length>1)A('Os outros modos da sua sigla',P.sig.slice(1).map(m=>blocoModo(m,true)).join('<hr class="rule">'));
+ /* 6 */if(P.sig.length>1){const pares=[];for(let i=0;i<P.sig.length;i++)for(let j=i+1;j<P.sig.length;j++)pares.push([P.sig[i],P.sig[j]]);
+  A('Como os seus modos se combinam',`<p>Os modos não agem sozinhos. Na mesma semana, a mesma decisão pode ser segurada por dois deles. Resolver um não resolve o outro. Veja os pares da sua sigla:</p>${pares.slice(0,5).map(([a,b])=>{const fa=F[a.id],fb=F[b.id];const viz=fa.viz===b.id||fb.viz===a.id;const mesmo=fa.c===fb.c;
+   return `<h4>${esc(fa.nome)} + ${esc(fb.nome)}</h4><p>Em ${esc(fa.nome)}, a voz de dentro diz ${q(fa.razao)} Em ${esc(fb.nome)}, ela diz ${q(fb.razao)} ${mesmo?`Os dois moram no mesmo centro, ${esc(nomeC(fa.c).n)}. Juntos, reforçam a mesma pergunta: ${esc(nomeC(fa.c).q)}`:`Um puxa pela ${esc(nomeC(fa.c).n.toLowerCase())}, o outro pela ${esc(nomeC(fb.c).n.toLowerCase())}. Quando aparecem juntos, a decisão fica cara dos dois lados.`} ${viz?'Por fora, os dois parecem o mesmo gesto. O que separa é o sinal: '+q(fa.marca)+' contra '+q(fb.marca):''}</p><p class="small"><b>Para separar os dois:</b> antes de agir, pergunte qual das duas frases está falando mais alto agora.</p>`}).join('')}`)}
+ }
+ /* 7 */A('Seu mapa: os 12 centros',`${wheelBlock(st,false)}<div class="bars">${P.centros.map((x,i)=>`<div class="bar ${i<3&&x.sc?'top':''}"><span>${esc(x.c.n)}</span><span class="tr"><i style="width:${Math.round(x.sc/9*100)}%"></i></span><span class="small">${x.sc}/9</span></div>`).join('')}</div><p class="small mute">Cada centro soma os seus três gestos: sempre vale 3, às vezes 2, de vez em quando 1. Em dourado, os três centros mais carregados.</p>`);
+ /* 8-19 */P.centros.forEach((x,k)=>{const c=x.c;const at=x.ms.filter(m=>m.sc>0),fz=x.ms.filter(m=>m.t==='naoFiz'),nv2=x.ms.filter(m=>m.t==='naoVivi'||m.t==='pulei');
+  const leitura=x.sc>=6?'Este é um dos centros que mais pesam nas suas decisões. Aqui, você paga caro com frequência.':(x.sc>=3?'Centro ativo. Ele não manda em tudo, mas aparece o bastante para merecer atenção.':(x.sc>0?'Centro discreto. Aparece de vez em quando, geralmente sob pressão.':'Centro silencioso nas suas respostas. Aqui você tem mais liberdade do que imagina.'));
+  A(`Centro ${k+1} de 12 · ${c.n}`,`<p class="quote">${esc(c.q)}</p><p><b>${x.sc}/9.</b> ${leitura}</p><table><tbody>${x.ms.map(m=>`<tr><th scope="row" style="width:34%">${esc(F[m.id].nome)}</th><td class="small">${esc(GESTO[m.id])}</td><td>${esc(TRI[m.t][0])}</td></tr>`).join('')}</tbody></table>
+  ${at.map(m=>blocoModo(m,!(m.sc>=2))).join('')}
+  ${fz.length?`<div class="forca"><p><b>Onde você já acerta aqui:</b> ${fz.map(m=>`a situação apareceu e você não caiu em ${esc(F[m.id].nome)}: você ${esc(F[m.id].nao)}`).join('; ')}. Isso é recurso. Guarde o que te segurou.</p></div>`:''}
+  ${nv2.length?`<p class="small mute">${nv2.map(m=>esc(F[m.id].nome)).join(', ')}: sem dados (situação não vivida ou não lembrada). Nada foi deduzido daqui.</p>`:''}`)});
+ /* 20 */A('Onde você já decide bem',P.fortes.length?`<p>Estas são as situações em que a oportunidade apareceu e você <b>não</b> fez o gesto. Elas mostram o que você já sabe fazer. Use como prova de que dá.</p><ul>${P.fortes.map(m=>`<li><b>${esc(F[m.id].nome)}</b> (${esc(nomeC(F[m.id].c).n)}): você ${esc(F[m.id].nao)}. Aqui, ${esc(F[m.id].preserva)} trabalhou a seu favor.</li>`).join('')}</ul><div class="forca"><p><b>Passo prático:</b> escolha uma delas e lembre do dia. O que estava diferente: tempo, informação, apoio ou um critério claro? Esse é o recurso que você vai levar para os centros mais carregados.</p></div>`:'<p>Nas suas respostas, nenhum gesto ficou marcado como “nunca” com oportunidade. Isso não quer dizer falta de recurso. Quer dizer que ainda não olhamos para as vezes em que você decidiu bem. Quando uma situação parecida aparecer e você não cair no gesto, anote o que te segurou.</p>');
+ /* 21 */const tops=P.sig.slice(0,3);
+ A('Corpo, Casa e Capital',`<p>No RADAH, a vida inteira cabe em três campos: <b>Corpo</b> (físico, mental e espiritual), <b>Casa</b> (casamento, rotina do lar, filhos) e <b>Capital</b> (pessoas, processos e vendas). Veja como os seus modos mais ativos costumam aparecer em cada um:</p>${['Corpo','Casa','Capital'].map(cp=>{const ex=tops.map(m=>{const s=sitsCampo(m.id,cp,st)[0];return s?`<li><b>${esc(F[m.id].nome)}:</b> ${esc(s.ctx)} <i>${esc(s.g)}</i></li>`:''}).join('');const real=st.cenas.filter(c=>c.fatoConfirmado&&campoDe(esfDe(c))===cp);
+  return `<h4>${cp}</h4>${ex?`<ul class="small">${ex}</ul>`:'<p class="small mute">Sem exemplo adequado aos papéis que você indicou.</p>'}${real.length?`<p class="small"><b>Na sua vida real:</b> ${real.map(c=>q(ep(c.ep)?.apelido||'uma cena')+': '+esc(leituraDe(c).lead)).join(' ')}</p>`:''}`}).join('')}<p class="small mute">Os exemplos servem para você se reconhecer. Não presumem nada sobre a sua família, o seu trabalho ou a sua fé.</p>`);
+ /* 22 */const cs=st.cenas.filter(c=>c.fatoConfirmado);
+ A('O que foi confirmado na vida real',cs.length?`<p>Até aqui, a leitura veio das suas respostas. Estas são as cenas reais que você investigou e o que elas mostraram:</p>${cs.map(c=>{const o=leituraDe(c);return `<div class="${o.nome?'alerta':'forca'}"><p><b>${q(ep(c.ep)?.apelido||'Cena')}</b> · ${esc(F[c.foco].nome)}<br>${esc(o.lead)}</p></div>`}).join('')}<p class="small mute">Uma cena é pista. Duas cenas diferentes com o mesmo mecanismo já são repetição relatada por você.</p>`:`<p>Nenhuma cena real foi investigada ainda. Por isso, tudo neste relatório vem das suas respostas: é a sua percepção sobre você nos últimos 90 dias.</p><div class="passo"><b class="n">1</b><div>Volte ao quiz e escolha “Investigar uma cena”.</div></div><div class="passo"><b class="n">2</b><div>Escolha uma vez concreta em que ${esc(ftop.nome)} apareceu.</div></div><div class="passo"><b class="n">3</b><div>Responda às seis perguntas. A cena vai confirmar ou derrubar a leitura, e este relatório se atualiza.</div></div>`);
+ if(tops.length){
+ /* 23 */const m1=tops[0],m2=tops[1]||tops[0],m3=tops[2]||tops[0];
+ A('Seu plano de 7 dias',`<p>Passo a passo, um modo por vez. Não é para mudar tudo. É para perceber a tempo.</p>${[[1,`Observe o sinal de ${F[m1.id].nome}`,`Fique atenta a este fato: ${F[m1.id].marca} Só anote quando acontecer.`],[2,'Faça a pergunta antes de decidir',F[m1.id].pergunta],[3,'Diga a frase uma vez, em voz alta',F[m1.id].fala],[4,`Agora, ${F[m2.id].nome}`,`O sinal: ${F[m2.id].marca} A pergunta: ${F[m2.id].pergunta}`],[5,'Teste a crença nos fatos',`${F[m1.id].premissa} ${F[m1.id].checkQ}`],[6,m3!==m1?`Por fim, ${F[m3.id].nome}`:'Repita o que funcionou',m3!==m1?`Use a frase: ${F[m3.id].fala}`:'Volte ao passo que mais te incomodou e faça de novo.'],[7,'Revise a semana','Conte: quantas vezes a situação apareceu? Em quantas você percebeu a tempo? Em quantas fez diferente? “Não surgiu” não conta como melhora.']].map(([n,t,d])=>`<div class="passo"><b class="n">${n}</b><div><b>Dia ${n}: ${esc(t)}</b><br>${esc(String(d).replace('Fique atenta a','Preste atenção a'))}</div></div>`).join('')}`);
+ /* 24 */A('Antes de responder: o seu cartão',`<div class="pocket"><h3>Antes de responder</h3><dl><dt>Quando perceber</dt><dd>${esc(GESTO[m1.id])}</dd><dt>Pergunte</dt><dd>${esc(F[m1.id].pergunta)}</dd><dt>Diga</dt><dd>${esc(F[m1.id].fala)}</dd><dt>Reconsidere se</dt><dd>${esc(F[m1.id].alt)}</dd></dl></div><p><b>Como conferir em 30 dias:</b> refaça as 36 respostas. Compare a sigla. Se a primeira letra mudou ou caiu de “muito ativo” para “ativo”, algo mudou nas situações que você viveu. Se não mudou, investigue uma cena real: ela mostra o que ainda está em jogo.</p>`);
+ } else A('Seu plano de 7 dias',`<p>Como nenhum gesto ficou frequente, o plano é de observação.</p>${[[1,'Escolha uma decisão que vem pela frente.'],[2,'Antes de decidir, escreva o que você já quer.'],[3,'Pergunte: o que estou esperando acontecer para decidir?'],[4,'Note se essa espera tem prazo e critério.'],[5,'Decida no prazo que você mesma marcou.'.replace('você mesma marcou','você marcou')],[6,'Anote o que aconteceu depois.'],[7,'Se algum gesto do quiz apareceu, refaça a triagem.']].map(([n,d])=>`<div class="passo"><b class="n">${n}</b><div><b>Dia ${n}.</b> ${esc(d)}</div></div>`).join('')}`);
+ /* 25 */A('Uma palavra final',`<p>Nenhum modo operante é sentença. Cada um nasceu para proteger algo bom${tops.length?': '+tops.map(m=>esc(F[m.id].preserva)).join(', '):''}. O problema começa quando a proteção passa a cobrar mais do que entrega.</p><p>O RADAH parte de uma convicção: você não precisa sacrificar uma área da vida para que outra prospere. Corpo, Casa e Capital podem caminhar juntos. Para mim, isso tem fundamento em Cristo, que veio para que tenhamos vida, e vida em abundância (João 10:10). Essa plenitude não depende do seu desempenho neste quiz nem do seu próximo resultado.</p><p>O próximo passo é pequeno: perceber a tempo, uma vez. Depois, outra.</p><p class="small mute">Polly Cherem • RADAH</p>`);
+ }finally{S=S0}
+ return pg}
+V.resultado=()=>{const P=perfil();if(!P.completa)return V.triagem();const top=P.ord[0];const nada=!P.sig.length;
+ return `<p class="step-h">Seu resultado</p>${nada?'<h2>Nenhum gesto ficou frequente.</h2><p>Nas suas respostas, nada apareceu com frequência nos últimos 90 dias. O relatório completo mostra o mapa e onde você já decide bem.</p>':`<p class="small mute">Sua sigla operante</p><div class="rel-sigla"><span>${esc(P.sigla)}</span></div><div class="letras">${P.sig.map(m=>`<div class="letra"><span class="L">${esc(semAc(F[m.id].nome)[0].toUpperCase())}</span><div><b>${esc(F[m.id].nome)}</b> ${nv(m)}<br><span class="small">${esc(dl1(F[m.id].def))}</span></div></div>`).join('')}</div><h2>Seu modo mais ativo: ${esc(F[top.id].nome)}</h2><p class="lead">${esc(F[top.id].voce)}</p><p>Isso aconteceu com você? Então o relatório completo explica, passo a passo, o que está por trás e o que fazer.</p>`}
+ <div class="tools" style="margin:18px 0"><button class="btn" data-act="go" data-v="relatorio" type="button">Ver relatório completo</button><button class="btn ghost" data-act="go" data-v="select" type="button">Confirmar numa cena real</button><button class="btn ghost" data-act="go" data-v="mapa" type="button">Explorar meu mapa</button></div>
+ <p class="small mute">Leitura das suas respostas. Uma cena real confirma ou derruba cada modo, e o relatório se atualiza.</p>`};
+V.relatorio=()=>{const pg=paginasRel();if(!pg)return V.triagem();const X=S.cenas.length?ctx():null;const extra=X&&X.f?folhas(X,completo(X)).filter(f=>f.ok):[];
+ return `<div class="no-print card" style="margin-bottom:12px"><p><b>Relatório completo:</b> ${pg.length+extra.length} páginas${extra.length?` (${pg.length} do perfil e ${extra.length} de aprofundamento por cena)`:''}.</p><div class="row"><button class="btn" data-act="doPrint" type="button">Imprimir / salvar em PDF</button><button class="btn ghost" data-act="baixarImp" type="button">Baixar para imprimir</button><button class="iconbtn" data-act="back" type="button">← Voltar</button></div><p class="small mute">Se a impressão não abrir aqui, baixe o arquivo e abra no navegador.</p></div>
+ <div id="impArea" class="rel">${pg.map((p,i)=>`<section class="folha ${i===0?'first cover':''}"><p class="pg">Página ${i+1}</p><h3>${esc(p.t)}</h3>${p.b}</section>`).join('')}${extra.length?`<section class="folha"><p class="pg">Parte 2</p><h3>Aprofundamento: as cenas reais</h3><p>As páginas a seguir só existem porque você investigou decisões reais. Cada uma mostra uma parte do que estava em jogo.</p></section>`+extra.map(f=>folhaHTML(f,false)).join(''):''}</div>`};
+
 /* ================= render ================= */
 function render(){app.innerHTML=(V[S.view]||V.home)();const bar=document.getElementById('demoBar');
  if(isDemo()){bar.hidden=false;bar.innerHTML=`<div class="in"><b>Demonstração fictícia</b><span>“Pedi várias opiniões antes de responder”</span>${[['aval','Aval'],['inq','Inquérito'],['conj','Decisão compartilhada']].map(v=>`<button data-act="demoVer" data-v="${v[0]}" aria-pressed="${demoVer===v[0]}" type="button">${v[1]}</button>`).join('')}<button data-act="demoSair" type="button">Sair da demonstração</button></div>`}else{bar.hidden=true;bar.innerHTML=''}
@@ -822,7 +912,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-ac
  switch(a){
  case 'go':if(v==='cena'&&!cur()){const c=S.cenas[0];if(c)S.sceneId=c.id}if(v==='cena'&&cur()){const c=cur();c.hist.push(c.step);c.step='efeitos';}if(['cf','frase','conselho'].includes(v)&&!cur()){const X=ctx();if(X.s1)S.sceneId=X.s1.id}if(v==='ensaio'&&!S.cenas.length){toast('Primeiro, investigue uma cena.');return}go(v);break;
  case 'back':back();break;
- case 'start':if(isDemo())sairDemo();if(Object.keys(S.triagem).length>=36)go(S.cenas.length?'hub':'select');else go('triagem');break;
+ case 'start':if(isDemo())sairDemo();if(Object.keys(S.triagem).length>=36)go(S.cenas.length?'hub':'resultado');else go('triagem');break;
  case 'restart':if(await pergunta('<p>Recomeçar apaga as respostas desta sessão. Continuar?</p>',['Recomeçar','Cancelar'])===0){REAL=novo();S=REAL;try{localStorage.removeItem('radah_mo')}catch(e){}go('triagem')}break;
  case 'tri':triAns(v);break;
  case 'reabrir':S.pos=ALL.findIndex(x=>x.id===id);render();break;
@@ -870,7 +960,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-ac
  case 'cartaoPng':{const d=cartaoDados();png('Antes de responder',d,'cartao-antes-de-responder.png');break}
  case 'revAdd':{const g=i=>(document.getElementById(i)||{}).value||'';S.revisao.push({status:g('rvSt'),tempo:g('rvT'),fiz:g('rvF').trim().slice(0,200),depois:g('rvD').trim().slice(0,200)});mudou();render();break}
  case 'revDel':S.revisao.splice(+v,1);mudou();render();break;
- case 'imprimir':S.printMode=v;document.body.classList.toggle('print-sintese',v==='sintese');if(v==='cartao'){document.body.classList.add('print-cartao');tryPrint();setTimeout(()=>document.body.classList.remove('print-cartao'),1500);return}go('imprimir');break;
+ case 'imprimir':if(v==='full'){go('relatorio');return}S.printMode=v;document.body.classList.toggle('print-sintese',v==='sintese');if(v==='cartao'){document.body.classList.add('print-cartao');tryPrint();setTimeout(()=>document.body.classList.remove('print-cartao'),1500);return}go('imprimir');break;
  case 'doPrint':tryPrint();break;
  case 'baixarImp':baixarImp();break;
  case 'mk':mkInfo(id);break;
@@ -896,10 +986,10 @@ async function dl(nome,blob){try{if(DLP){const d=await Promise.race([DLP,new Pro
 function tryPrint(){let ok=true;try{window.print()}catch(e){ok=false}if(!ok)toast('A impressão foi bloqueada aqui. Use “Baixar versão para impressão”.')}
 function baixarImp(){const css=document.querySelector('style').textContent;const body=(document.getElementById('impArea')||app).innerHTML.replace(/<button[^>]*>.*?<\/button>/gs,'');const html=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Minha Assinatura Operante</title><style>${css}</style></head><body class="${document.body.className}"><main>${body}</main></body></html>`;dl('Minha_Assinatura_Operante.html',new Blob([html],{type:'text/html'}))}
 function wrap(ctx2,t,x,y,w,lh){const ws=String(t).split(' ');let l='';for(const w2 of ws){const tt=l?l+' '+w2:w2;if(ctx2.measureText(tt).width>w&&l){ctx2.fillText(l,x,y);y+=lh;l=w2}else l=tt}if(l){ctx2.fillText(l,x,y);y+=lh}return y}
-function png(titulo,d,nome){const cv=document.createElement('canvas');cv.width=1080;cv.height=d?1350:1080;const g=cv.getContext('2d');g.fillStyle='#f4eee2';g.fillRect(0,0,cv.width,cv.height);g.strokeStyle='#8f6a37';g.lineWidth=2;g.strokeRect(48,48,cv.width-96,cv.height-96);g.fillStyle='#4a1e42';
+function png(titulo,d,nome){const cv=document.createElement('canvas');cv.width=1080;cv.height=d?1350:1080;const g=cv.getContext('2d');g.fillStyle='#f5f8fb';g.fillRect(0,0,cv.width,cv.height);g.strokeStyle='#a8842c';g.lineWidth=2;g.strokeRect(48,48,cv.width-96,cv.height-96);g.fillStyle='#1f4e8c';
  const serif='"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif';let y;
- if(!d){g.font=`600 64px ${serif}`;y=wrap(g,titulo,110,330,860,82)}else{g.font=`600 60px ${serif}`;g.fillText(titulo,110,180);y=250;const it=[['Gatilho',d.gatilho],['A pergunta',d.pergunta],['Uma frase para usar',d.frase],['O que observar',d.observar],['Quando reconsiderar',d.reconsiderar]];for(const [k,v] of it){g.fillStyle='#8f6a37';g.font=`26px ${serif}`;g.fillText(k,110,y);y+=40;g.fillStyle='#16110d';g.font=`32px ${serif}`;y=wrap(g,v,110,y,860,42)+22}}
- g.fillStyle='#5a4f45';g.font=`30px ${serif}`;g.fillText('Polly Cherem • RADAH',110,cv.height-110);
+ if(!d){g.font=`600 64px ${serif}`;y=wrap(g,titulo,110,330,860,82)}else{g.font=`600 60px ${serif}`;g.fillText(titulo,110,180);y=250;const it=[['Gatilho',d.gatilho],['A pergunta',d.pergunta],['Uma frase para usar',d.frase],['O que observar',d.observar],['Quando reconsiderar',d.reconsiderar]];for(const [k,v] of it){g.fillStyle='#a8842c';g.font=`26px ${serif}`;g.fillText(k,110,y);y+=40;g.fillStyle='#0d1b2a';g.font=`32px ${serif}`;y=wrap(g,v,110,y,860,42)+22}}
+ g.fillStyle='#4a5a6b';g.font=`30px ${serif}`;g.fillText('Polly Cherem • RADAH',110,cv.height-110);
  const url=cv.toDataURL('image/png');const out=document.getElementById('pngOut');if(out)out.innerHTML=`<p class="small">Prévia da imagem. Toque e segure (ou clique com o botão direito) para salvar, ou use o botão.</p><img src="${url}" alt="${esc(titulo)}" style="max-width:100%;border:1px solid var(--line);border-radius:10px"><div class="row" style="justify-content:center;margin-top:8px"><button class="btn ghost sm" id="pngDl" type="button">Baixar PNG</button></div>`;
  const bt=document.getElementById('pngDl');if(bt)bt.onclick=()=>cv.toBlob(bl=>dl(nome,bl),'image/png')}
 const LIVRES=['ajuste','notas','nota','txt','fiz','depois','situacao','habitual','fala','segunda','ganho','risco','recuo','ocasiao','criterio','apelido','nome','t'];
@@ -974,6 +1064,7 @@ window.__MO_TESTS=function(){const out=[];const ok=(n,c)=>out.push([c?'OK':'FALH
  const d=demoState('aval');const X0=S;S=d;const Xa=ctx();const ca=completo(Xa);const fa=folhas(Xa,ca);S=X0;ok('Demo completa: 24 folhas sustentadas',ca&&fa.filter(f=>f.ok).length===24);
  const dc=demoState('conj');S=dc;const Xc=ctx();const tc=leituraDe(Xc.s1);const cardc=cartaoDados();S=X0;ok('Demo compartilhada sem alerta nem recomendação de Aval',!tc.nome&&!tc.acao&&!tc.perg&&!!cardc===false||(cardc&&!cardc.frase.includes('sinal verde')));
  const di=demoState('inq');S=di;const Xi=ctx();S=X0;ok('Demo Inquérito: foco CE1',Xi.f==='CE1'&&Xi.r.status==='pistaLocal');
+ const dz=demoState('aval');const pr=paginasRel(dz);ok('Relatório completo com 20+ páginas (demo)',pr&&pr.length>=20);const S1=S;S=dz;const pp=perfil(dz);S=S1;ok('Sigla gerada',pp.sigla.length>=2);
  return out};
 
 /* ================= início ================= */
